@@ -123,7 +123,7 @@ Convenzione di esclusività chirurgica con San Rossore: nota interna, non da sba
 - **Banda scura petrolio profondo `#0f3a5a`**, non nera.
 - **Movimento senza librerie**: CSS scroll-driven + componenti client piccoli, sempre dietro `prefers-reduced-motion`. Riferimento skyclinics.al per il gesto, non per lo stack.
 - **Cosa curo a tre colonne**; **Come si opera** è metodo, fascia a sé.
-- **Ritratto in bianco e nero**, mezzo busto in posa, a tutta altezza del testo in Chi sono: direzione anche per lo shooting.
+- **Ritratto in Chi sono** (10/12/2026): foto a colori del Dott. Novi in divisa, verticale, a tutta altezza del testo. Sostituisce il bianco e nero provvisorio. File `profilo/ritratto-michele.jpg`.
 - **Approfondimenti** è il solo nome della sezione: «quaderno» non esiste, nemmeno nel codice.
 - **Paper**: testo integrale solo se open access (5 su 7); con copyright dell’editore, solo abstract. **Fatto** il 21/09 sera: campi `testoIntegrale` e `licenza`, serif Source Serif 4 solo nella Lettura, sommario sticky.
 - **Pagina patologia**: sommario sticky a sinistra con voce che si accende; Dove, Ne ho scritto qui e FAQ nel flusso dell'articolo, non in colonna.

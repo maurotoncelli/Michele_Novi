@@ -1,7 +1,9 @@
 # Handoff
 
 > Prima lettura per una chat nuova. Workspace: `/Volumes/Siti web/Michele Novi/Hero 1` (e worktree `Hero 2`).  
-> Aggiornato: **10 dicembre 2026**, pomeriggio. Percorso in home, su richiesta di Michele: tappe di `inEvidenza` dal 2025 al 2015; testo sotto il titolo in Keystatic `home.percorso` (IT e EN). Ritratto di Chi sono ancora quello attuale: arriva una foto nuova.
+> Aggiornato: **10 dicembre 2026**, pomeriggio. Ritratto di Chi sono sostituito con la foto a colori in divisa (`profilo/ritratto-michele.jpg`, 1282×1920). La reception di San Verano è in `fonti/foto/sede-san-verano-interno.jpg` (1600×1067): la scheda sede non ha foto, quindi non è sul sito.
+>
+> Stesso pomeriggio, prima. Percorso in home, su richiesta di Michele: tappe di `inEvidenza` dal 2025 al 2015; testo sotto il titolo in Keystatic `home.percorso` (IT e EN).
 >
 > Stessa data, mattina. Con Michele: comprato `michelenovi.it` (Netsons, intestato a lui, scadenza 10/12/2027) e, a parte, **Mail Hosting Pro Start** sullo stesso nome. L'SSD 30 di `centrosaluteonline.it` non si usa. Su Vercel i domini sono nel progetto `michele-novi-sito`. DNS Netsons già a posto e verificato: **A** `76.76.21.21`, **CNAME** `www` → `7df644fc09fd3c83.vercel-dns-017.com`, MX e posta intatti. Alle 13:23 il Registro .it rispondeva **NXDOMAIN**: la delega non è ancora pubblica, il sito non si apre. Ricontrollare, poi creare `info@`. `settings.dominio` resta vuoto finché il dominio non risponde: compilarlo apre Google.
 >

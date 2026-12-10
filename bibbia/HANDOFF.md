@@ -1,7 +1,9 @@
 # Handoff
 
 > Prima lettura per una chat nuova. Workspace: `/Volumes/Siti web/Michele Novi/Hero 1` (e worktree `Hero 2`).  
-> Aggiornato: **10 dicembre 2026**, pomeriggio. Ritratto di Chi sono: foto a colori in divisa, ritagliata un filo più stretta (`profilo/ritratto-michele.jpg`, 1180×1650). Prima era 1282×1920. La reception di San Verano è in `fonti/foto/sede-san-verano-interno.jpg` (1600×1067): la scheda sede non ha foto, quindi non è sul sito.
+> Aggiornato: **10 dicembre 2026**, pomeriggio. Testo della fascia 03, ordine chiesto da Michele: dirigente medico dal 2021, poi assegnista di ricerca dal 2018, poi formazione e fellowship dal 2015.
+>
+> Stesso pomeriggio. Ritratto di Chi sono: foto a colori in divisa, ritagliata un filo più stretta (`profilo/ritratto-michele.jpg`, 1180×1650). Prima era 1282×1920. La reception di San Verano è in `fonti/foto/sede-san-verano-interno.jpg` (1600×1067): la scheda sede non ha foto, quindi non è sul sito.
 >
 > Stesso pomeriggio, prima. Percorso in home, su richiesta di Michele: tappe di `inEvidenza` dal 2025 al 2015; testo sotto il titolo in Keystatic `home.percorso` (IT e EN).
 >

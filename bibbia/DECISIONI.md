@@ -130,7 +130,7 @@ Convenzione di esclusività chirurgica con San Rossore: nota interna, non da sba
 - **Recensioni**: citazioni tipografiche in misura da lettura (24rem, 1.2rem), virgolette piccole in petrolio chiaro, piattaforma e stelle in eyebrow, parole che si compongono. Campo `stelle` in Keystatic. La versione «una alla volta, gigante» è stata bocciata.
 - **Scorrimento orizzontale in home** (recensioni, approfondimenti): **niente frecce né snap**. Desktop: la sezione si appunta e le schede scorrono con lo scroll della pagina (CSS scroll-driven). Telefono: colonna. Mauro: «controlli scomodi; automatici su desktop, verticali su smartphone».
 - **Chi sono, «Dove opero, dove ho imparato»**: grande = **l'incarico di oggi** (Fucecchio, dal 2021; flag `attuale` in Keystatic), a destra le altre tappe **dal più recente**. La dimensione dice il presente; l'elenco dice il percorso.
-- **Percorso in home** (10/12, Michele): le tappe di `inEvidenza` vanno **dal 2025 al 2015**. Il testo sotto il titolo sta in Keystatic, campo `home.percorso` (IT e EN): assegnista di ricerca universitario dal 2018, dirigente medico nel SSN dal 2021, formazione e fellowship nazionali e internazionali dal 2015. Titolo invariato: «Incarichi professionali e fellowship internazionali.»
+- **Percorso in home** (10/12, Michele): le tappe di `inEvidenza` vanno **dal 2025 al 2015**. Il testo sotto il titolo sta in Keystatic, campo `home.percorso` (IT e EN), in quest'ordine: dirigente medico nel SSN dal 2021, assegnista di ricerca universitario dal 2018, formazione e fellowship nazionali e internazionali dal 2015. Titolo invariato: «Incarichi professionali e fellowship internazionali.»
 
 ### Chiuse il 03/11 (presentazione `MODIFICHE SITO MN.pptx` di Michele)
 

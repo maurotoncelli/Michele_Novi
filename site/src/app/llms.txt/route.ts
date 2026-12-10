@@ -1,13 +1,13 @@
 import { href } from "@/i18n/routing";
 import { getMessages, pick } from "@/i18n";
-import { getPatologie, getProfilo, getPubblicazioni, getSedi, getSettings, telVisibile } from "@/lib/content";
+import { getFaq, getPatologie, getProfilo, getPubblicazioni, getSedi, getSettings, telVisibile } from "@/lib/content";
 import { siteUrl } from "@/lib/seo";
 
 export const dynamic = "force-static";
 
 /** Sommario leggibile per motori conversazionali. Generato dai dati, non scritto a mano. */
 export async function GET() {
-  const [s, p, sedi, patologie, paper] = await Promise.all([getSettings(), getProfilo(), getSedi(), getPatologie(), getPubblicazioni()]);
+  const [s, p, sedi, patologie, paper, faq] = await Promise.all([getSettings(), getProfilo(), getSedi(), getPatologie(), getPubblicazioni(), getFaq()]);
   const base = siteUrl(s);
   const m = getMessages("it");
   const righe = [
@@ -31,6 +31,15 @@ export async function GET() {
     "",
     `## ${m.chiSono.titolo}`,
     `${base}${href("it", { kind: "chiSono" })}`,
+    p.attivitaScientifica?.orcid ? `ORCID: https://orcid.org/${p.attivitaScientifica.orcid}` : "",
+    p.attivitaScientifica?.scopusId ? `Scopus: https://www.scopus.com/authid/detail.uri?authorId=${p.attivitaScientifica.scopusId}` : "",
+    "",
+    `## ${m.nav.contatti}`,
+    `${base}${href("it", { kind: "contatti" })}`,
+    "Il sito non prenota da solo e non fa diagnosi. La segreteria richiama.",
+    "",
+    "## Domande frequenti",
+    ...faq.map((f) => `- ${pick(f.domanda, "it")} ${pick(f.risposta, "it").replace(/\s+/g, " ")}`),
     "",
     pick(s.disclaimer, "it"),
   ].filter((r) => r !== undefined && r !== null);

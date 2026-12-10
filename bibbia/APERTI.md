@@ -14,11 +14,9 @@ Online (IG, Doctolib, LinkedIn): **348 4331733**.
 
 Una cifra. Farlo digitare o chiamarlo insieme. Poi quello va in header, footer, WhatsApp, JSON-LD.
 
-### Casella email e puntamento del sito
+### Invio del modulo contatti
 
-Dominio e Mail Hosting Pro Start chiusi il 10/12/2026 (vedi DECISIONI).  
-Manca la casella `info@michelenovi.it` nel hosting nuovo. Poi IMAP su Windows e su Mac.  
-DNS del sito già scritto su Netsons (A → `76.76.21.21`, CNAME `www` → `7df644fc09fd3c83.vercel-dns-017.com`). Alle 13:23 il Registro .it non pubblicava ancora il dominio (NXDOMAIN): da ricontrollare prima di compilare `settings.dominio`, il passo che apre Google.
+`info@michelenovi.it` è la mail pubblica e la destinazione del form (10/12/2026). Su Vercel non c'è `RESEND_API_KEY`: il modulo risponde «inviato» ma la mail non parte. Serve la chiave e il dominio verificato su Resend.
 
 ### Orari segreteria — chiuso il 26/11
 

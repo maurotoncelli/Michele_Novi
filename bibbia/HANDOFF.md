@@ -1,7 +1,7 @@
 # Handoff
 
 > Prima lettura per una chat nuova. Workspace: `/Volumes/Siti web/Michele Novi/Hero 1` (e worktree `Hero 2`).  
-> Aggiornato: **10 dicembre 2026**, pomeriggio. Testo della fascia 03, ordine chiesto da Michele: dirigente medico dal 2021, poi assegnista di ricerca dal 2018, poi formazione e fellowship dal 2015.
+> Aggiornato: **10 dicembre 2026**, pomeriggio. Sito su `https://www.michelenovi.it` (l'apice reindirizza). `info@michelenovi.it` in contatti, piè di pagina e JSON-LD; il form la ha come destinazione ma **non parte**: manca `RESEND_API_KEY` su Vercel. `robots.txt` aperto solo su www; `llms.txt` ha anche ORCID, Scopus, contatti e le cinque FAQ.
 >
 > Stesso pomeriggio. Ritratto di Chi sono: foto a colori in divisa, ritagliata un filo più stretta (`profilo/ritratto-michele.jpg`, 1180×1650). Prima era 1282×1920. La reception di San Verano è in `fonti/foto/sede-san-verano-interno.jpg` (1600×1067): la scheda sede non ha foto, quindi non è sul sito.
 >

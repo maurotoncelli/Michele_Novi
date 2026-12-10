@@ -70,7 +70,8 @@ Convenzione di esclusività chirurgica con San Rossore: nota interna, non da sba
 
 - Dominio: **`michelenovi.it`**, registrato il **10/12/2026** alle 12:26 su **Netsons** (stesso account di `centrosaluteonline.it`). Intestatario **Michele Novi**, Via di Monti 73, Peccioli. Scadenza **10/12/2027**. Stato Registro `ok`. Nameserver **`dns1`–`dns4.netsons.net`**: restano lì, perché la posta è su Netsons.
 - Hosting posta: **Mail Hosting Pro Start**, comprato il 10/12/2026 e collegato a `michelenovi.it`. Piano nuovo, separato dall'**SSD 30** di `centrosaluteonline.it` (quello non si usa per il sito nuovo). IP posta `46.252.154.239`, MX `mail.michelenovi.it`.
-- Sito: domini `michelenovi.it` e `www.michelenovi.it` aggiunti il 10/12/2026 al progetto Vercel **`michele-novi-sito`** (team `atstudio`). DNS Netsons verificato sui nameserver: **A** `michelenovi.it` → `76.76.21.21`, **CNAME** `www` → `7df644fc09fd3c83.vercel-dns-017.com`. MX `mail.michelenovi.it` e IP posta `46.252.154.239` intatti. Alle 13:23 il Registro .it rispondeva ancora **NXDOMAIN**: la delega non è pubblicata, il sito non si apre finché non compare.
+- Sito: `https://www.michelenovi.it` è il canonico (10/12/2026, sito attivo). L'apice reindirizza a `www`. DNS: **A** `76.76.21.21`, **CNAME** `www` → `7df644fc09fd3c83.vercel-dns-017.com`. MX e posta su Netsons. `robots.txt` indicizza solo questo host; `*.vercel.app` resta chiuso.
+- Email pubblica e destinazione del form: **`info@michelenovi.it`**. L'invio del modulo aspetta `RESEND_API_KEY` su Vercel.
 - Casella `info@michelenovi.it`: da creare nel nuovo hosting. Non sul Workspace di San Verano (quello resta del centro).
 - Vecchio sito: `centrosaluteonline.it`, **ancora suo** → tenerlo acceso e fare 301 quando il nuovo è live.
 - Titolare: Dott. Michele Novi. P. IVA **02296540509**. PEC **michele.novi.w5is@pi.omceo.it**.

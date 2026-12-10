@@ -9,8 +9,9 @@ whatsapp: ''
 whatsappTesto:
   it: Vorrei informazioni per una visita.
   en: I would like information about a consultation.
-email: ''
-emailDestinazioneForm: michelenoviortopedico@gmail.com
+dominio: https://www.michelenovi.it
+email: info@michelenovi.it
+emailDestinazioneForm: info@michelenovi.it
 orari:
   it: ''
   en: ''

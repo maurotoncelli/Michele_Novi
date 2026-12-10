@@ -64,7 +64,7 @@ export default async function ChiSonoPage({ params }: PageProps<"/[locale]/chi-s
   const passi = (p.comeValutoPassi ?? []).filter((v) => pick(v.titolo, l));
   const visitaFoto = srcMedia(p.visita?.src, "profilo");
   // In grande va l'incarico di oggi (flag in Keystatic; in mancanza, l'anno che inizia con "dal", poi l'ultima).
-  // Le altre restano nell'ordine del contenuto, cioè cronologico.
+  // Le altre restano nell'ordine del contenuto: dal più recente al meno recente.
   const tappe = (p.inEvidenza ?? []).filter((v) => pick(v.titolo, l));
   const oggi = tappe.find((v) => v.attuale) ?? tappe.find((v) => /^(dal|since)\s/i.test(v.anno ?? "")) ?? tappe.at(-1);
   const altre = tappe.filter((v) => v !== oggi);
@@ -152,7 +152,7 @@ export default async function ChiSonoPage({ params }: PageProps<"/[locale]/chi-s
         </Sezione>
       )}
 
-      {/* 3. Oggi in grande (dove opera), le tappe di formazione in colonna, in ordine cronologico. */}
+      {/* 3. Oggi in grande (dove opera), le altre tappe dal più recente. */}
       {oggi && (
         <Sezione eyebrow={m.chiSono.inEvidenzaEyebrow} titolo={m.chiSono.inEvidenza} misura="varco">
           <div className="grid gap-14 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-24">

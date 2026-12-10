@@ -1,7 +1,7 @@
 # Decisioni
 
 In caso di dubbio **questo file prevale**.  
-Aggiornato: **3 novembre 2026** (recepiti tutti i feedback del Dott. Novi dalla presentazione `MODIFICHE SITO MN.pptx`; dettaglio in `fonti/appunti/2026-11-03_feedback-pptx-michele.md`).
+Aggiornato: **10 dicembre 2026** (dominio `michelenovi.it` registrato). Prima: **3 novembre 2026** (recepiti tutti i feedback del Dott. Novi dalla presentazione `MODIFICHE SITO MN.pptx`; dettaglio in `fonti/appunti/2026-11-03_feedback-pptx-michele.md`).
 
 Le voci **PROPOSTA** sono di Mauro, non firmate da Michele.
 
@@ -68,7 +68,10 @@ Convenzione di esclusività chirurgica con San Rossore: nota interna, non da sba
 
 ## Dominio e dati legali
 
-- Dominio **nuovo** (nome ancora da scegliere).
+- Dominio: **`michelenovi.it`**, registrato il **10/12/2026** alle 12:26 su **Netsons** (stesso account di `centrosaluteonline.it`). Intestatario **Michele Novi**, Via di Monti 73, Peccioli. Scadenza **10/12/2027**. Stato Registro `ok`. Nameserver **`dns1`–`dns4.netsons.net`**: restano lì, perché la posta è su Netsons.
+- Hosting posta: **Mail Hosting Pro Start**, comprato il 10/12/2026 e collegato a `michelenovi.it`. Piano nuovo, separato dall'**SSD 30** di `centrosaluteonline.it` (quello non si usa per il sito nuovo). IP posta `46.252.154.239`, MX `mail.michelenovi.it`.
+- Sito: domini `michelenovi.it` e `www.michelenovi.it` aggiunti il 10/12/2026 al progetto Vercel **`michele-novi-sito`** (team `atstudio`). DNS Netsons verificato sui nameserver: **A** `michelenovi.it` → `76.76.21.21`, **CNAME** `www` → `7df644fc09fd3c83.vercel-dns-017.com`. MX `mail.michelenovi.it` e IP posta `46.252.154.239` intatti. Alle 13:23 il Registro .it rispondeva ancora **NXDOMAIN**: la delega non è pubblicata, il sito non si apre finché non compare.
+- Casella `info@michelenovi.it`: da creare nel nuovo hosting. Non sul Workspace di San Verano (quello resta del centro).
 - Vecchio sito: `centrosaluteonline.it`, **ancora suo** → tenerlo acceso e fare 301 quando il nuovo è live.
 - Titolare: Dott. Michele Novi. P. IVA **02296540509**. PEC **michele.novi.w5is@pi.omceo.it**.
 
@@ -126,8 +129,8 @@ Convenzione di esclusività chirurgica con San Rossore: nota interna, non da sba
 - **Pagina patologia**: sommario sticky a sinistra con voce che si accende; Dove, Ne ho scritto qui e FAQ nel flusso dell'articolo, non in colonna.
 - **Recensioni**: citazioni tipografiche in misura da lettura (24rem, 1.2rem), virgolette piccole in petrolio chiaro, piattaforma e stelle in eyebrow, parole che si compongono. Campo `stelle` in Keystatic. La versione «una alla volta, gigante» è stata bocciata.
 - **Scorrimento orizzontale in home** (recensioni, approfondimenti): **niente frecce né snap**. Desktop: la sezione si appunta e le schede scorrono con lo scroll della pagina (CSS scroll-driven). Telefono: colonna. Mauro: «controlli scomodi; automatici su desktop, verticali su smartphone».
-- **Chi sono, «Dove opero, dove ho imparato»**: grande = **l'incarico di oggi** (Fucecchio, dal 2021; flag `attuale` in Keystatic), a destra le fellowship **in ordine cronologico**. Prima era grande la prima voce dell'elenco (Harvard 2025) senza un criterio leggibile e l'elenco non era in ordine: Mauro ha chiesto il senso della gerarchia. Regola: la dimensione deve dire qualcosa (presente vs percorso). `inEvidenza` va tenuto cronologico perché la home lo scorre in quell'ordine.
-- **Titolo del percorso in home** (aggiornato 03/11 su richiesta di Michele): eyebrow **«Percorso formativo»**, titolo **«Incarichi professionali e fellowship internazionali.»**, mantenendo lo **scorrimento sticky originale** (`PercorsoScorrevole.tsx`, con l'anno grande e la foto fermi a sinistra che si aggiornano scorrendo le tappe a destra).
+- **Chi sono, «Dove opero, dove ho imparato»**: grande = **l'incarico di oggi** (Fucecchio, dal 2021; flag `attuale` in Keystatic), a destra le altre tappe **dal più recente**. La dimensione dice il presente; l'elenco dice il percorso.
+- **Percorso in home** (10/12, Michele): le tappe di `inEvidenza` vanno **dal 2025 al 2015**. Il testo sotto il titolo sta in Keystatic, campo `home.percorso` (IT e EN): assegnista di ricerca universitario dal 2018, dirigente medico nel SSN dal 2021, formazione e fellowship nazionali e internazionali dal 2015. Titolo invariato: «Incarichi professionali e fellowship internazionali.»
 
 ### Chiuse il 03/11 (presentazione `MODIFICHE SITO MN.pptx` di Michele)
 

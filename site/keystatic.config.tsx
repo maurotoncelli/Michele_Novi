@@ -164,7 +164,7 @@ export default config({
             testo: testo("Una riga", { multiline: true }),
             attuale: fields.checkbox({ label: "Incarico attuale (in Chi sono va in grande)", defaultValue: false }),
           }),
-          { label: "In evidenza (fellowship, incarichi)", description: "In ordine cronologico: la home le scorre così.", itemLabel: (p) => `${p.fields.anno.value} — ${p.fields.titolo.fields.it.value}` },
+          { label: "In evidenza (fellowship, incarichi)", description: "Dal più recente al meno recente: la home le scorre così. In Chi sono l'incarico attuale resta in grande.", itemLabel: (p) => `${p.fields.anno.value} — ${p.fields.titolo.fields.it.value}` },
         ),
         timeline: fields.array(
           fields.object({
@@ -215,6 +215,7 @@ export default config({
         titolo: testo("Titolo (H1)", { required: true }),
         sottotitolo: testo("Sottotitolo", { multiline: true }),
         ritratto: immagine("Immagine hero (a tutto schermo su desktop; a tema, non un ritratto)", "home"),
+        percorso: testo("Testo del percorso (sotto il titolo della fascia 03)", { multiline: true }),
         lavoro: fields.object(
           {
             foto: immagine("Foto del lavoro (ambulatorio, sala, ecografo)", "home"),

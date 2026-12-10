@@ -1,7 +1,11 @@
 # Handoff
 
 > Prima lettura per una chat nuova. Workspace: `/Volumes/Siti web/Michele Novi/Hero 1` (e worktree `Hero 2`).  
-> Aggiornato: **26 novembre 2026**. Due giri nello stesso giorno, dettaglio in [`../fonti/appunti/2026-11-26_correzioni-michele.md`](../fonti/appunti/2026-11-26_correzioni-michele.md):
+> Aggiornato: **10 dicembre 2026**, pomeriggio. Percorso in home, su richiesta di Michele: tappe di `inEvidenza` dal 2025 al 2015; testo sotto il titolo in Keystatic `home.percorso` (IT e EN). Ritratto di Chi sono ancora quello attuale: arriva una foto nuova.
+>
+> Stessa data, mattina. Con Michele: comprato `michelenovi.it` (Netsons, intestato a lui, scadenza 10/12/2027) e, a parte, **Mail Hosting Pro Start** sullo stesso nome. L'SSD 30 di `centrosaluteonline.it` non si usa. Su Vercel i domini sono nel progetto `michele-novi-sito`. DNS Netsons già a posto e verificato: **A** `76.76.21.21`, **CNAME** `www` → `7df644fc09fd3c83.vercel-dns-017.com`, MX e posta intatti. Alle 13:23 il Registro .it rispondeva **NXDOMAIN**: la delega non è ancora pubblica, il sito non si apre. Ricontrollare, poi creare `info@`. `settings.dominio` resta vuoto finché il dominio non risponde: compilarlo apre Google.
+>
+> Prima: **26 novembre 2026**. Due giri nello stesso giorno, dettaglio in [`../fonti/appunti/2026-11-26_correzioni-michele.md`](../fonti/appunti/2026-11-26_correzioni-michele.md):
 > - **Mattina:** correzioni di Michele dalla presentazione `correzioni.pptx` (12 slide), dati Scopus/ORCID, 15 pubblicazioni aggiunte (29 in archivio), testi integrali dove la licenza lo consente.
 > - **Pomeriggio (revisione di Mauro):** tolta la frase «Gli orari saranno pubblicati a breve» (**gli orari non si pubblicano**); corretta l'**anteprima social** della home e l'immagine del JSON-LD (prima uscivano indirizzi rotti); indirizzo del tag con lo spazio codificato in sitemap; **«Michele Novi» in evidenza** tra gli autori (elenco e pagina del paper, `site/src/lib/autori.ts`); **mappa leggibile su telefono** (sotto 640px solo le tre città in grande accanto ai pin) e aree di tocco da ~44px nel piè di pagina; nelle 15 schede nuove **abstract parola per parola dalla fonte, autori come in rivista, righe di copyright e licenza verificate, sintesi riscritte** senza affermazioni che l'abstract non contiene.
 > - **In attesa da Mauro:** la foto hero migliorata (`site/public/images/home/hero-novi-v8.jpg`, 2048×1142, 1,1 MB). Quando torna: sostituire il file, togliere `unoptimized` dall'`<Image>` in `Home.tsx` (o aggiungere una versione leggera per telefono).

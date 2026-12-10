@@ -333,10 +333,11 @@ export function FasciaPercorso({ profilo, home, locale }: { profilo: Profilo; ho
     .map((v) => ({ anno: v.anno ?? "", titolo: pick(v.titolo, locale), testo: pick(v.testo, locale) }));
   if (!tappe.length) return null;
   const lavoro = home?.lavoro;
+  const lead = pick(home?.percorso, locale) || m.home.fiduciaLead;
   const foto = srcMedia(lavoro?.foto?.src, "home");
   const video = lavoro?.video ? (lavoro.video.startsWith("/") ? lavoro.video : `/videos/${lavoro.video}`) : null;
   return (
-    <Sezione indice="03" eyebrow={m.home.fiduciaEyebrow} titolo={m.home.fiduciaTitolo} lead={m.home.fiduciaLead} azione={{ href: href(locale, { kind: "chiSono" }), label: m.nav.chiSono }} tinta="osso" misura="varco">
+    <Sezione indice="03" eyebrow={m.home.fiduciaEyebrow} titolo={m.home.fiduciaTitolo} lead={lead} azione={{ href: href(locale, { kind: "chiSono" }), label: m.nav.chiSono }} tinta="osso" misura="varco">
       <PercorsoScorrevole
         tappe={tappe}
         media={

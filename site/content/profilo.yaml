@@ -27,29 +27,13 @@ attivitaScientifica:
   scopusId: '57198887872'
   orcid: '0000-0003-4867-463X'
 inEvidenza:
-  - anno: '2015'
+  - anno: '2025'
     titolo:
-      it: University of Washington Hand Center, Seattle
-      en: University of Washington Hand Center, Seattle
+      it: Massachusetts General Hospital — Harvard Medical School, Boston
+      en: Massachusetts General Hospital — Harvard Medical School, Boston
     testo:
-      it: Mano, microchirurgia e ricostruzione con Nicholas Vedder.
-      en: Hand, microsurgery and reconstruction with Nicholas Vedder.
-    attuale: false
-  - anno: '2017'
-    titolo:
-      it: Charité — Universitätsmedizin Berlin
-      en: Charité — Universitätsmedizin Berlin
-    testo:
-      it: Fellowship in chirurgia di spalla e gomito con Markus Scheibel.
-      en: Shoulder and elbow surgery fellowship with Markus Scheibel.
-    attuale: false
-  - anno: '2018'
-    titolo:
-      it: Ospedale Cervesi, Cattolica
-      en: Cervesi Hospital, Cattolica
-    testo:
-      it: Chirurgia della spalla con Giuseppe Porcellini.
-      en: Shoulder surgery with Giuseppe Porcellini.
+      it: Fellowship con Bassem Elhassan sui transfer muscolari di spalla e sulla chirurgia complessa della cuffia.
+      en: Fellowship with Bassem Elhassan on shoulder tendon transfers and complex rotator cuff surgery.
     attuale: false
   - anno: dal 2021
     titolo:
@@ -59,13 +43,29 @@ inEvidenza:
       it: ASL Toscana Centro. Chirurgia protesica e traumatologica in ospedale pubblico.
       en: Tuscany Central Health Authority. Joint replacement and trauma surgery in a public hospital.
     attuale: true
-  - anno: '2025'
+  - anno: '2018'
     titolo:
-      it: Massachusetts General Hospital — Harvard Medical School, Boston
-      en: Massachusetts General Hospital — Harvard Medical School, Boston
+      it: Ospedale Cervesi, Cattolica
+      en: Cervesi Hospital, Cattolica
     testo:
-      it: Fellowship con Bassem Elhassan sui transfer muscolari di spalla e sulla chirurgia complessa della cuffia.
-      en: Fellowship with Bassem Elhassan on shoulder tendon transfers and complex rotator cuff surgery.
+      it: Chirurgia della spalla con Giuseppe Porcellini.
+      en: Shoulder surgery with Giuseppe Porcellini.
+    attuale: false
+  - anno: '2017'
+    titolo:
+      it: Charité — Universitätsmedizin Berlin
+      en: Charité — Universitätsmedizin Berlin
+    testo:
+      it: Fellowship in chirurgia di spalla e gomito con Markus Scheibel.
+      en: Shoulder and elbow surgery fellowship with Markus Scheibel.
+    attuale: false
+  - anno: '2015'
+    titolo:
+      it: University of Washington Hand Center, Seattle
+      en: University of Washington Hand Center, Seattle
+    testo:
+      it: Mano, microchirurgia e ricostruzione con Nicholas Vedder.
+      en: Hand, microsurgery and reconstruction with Nicholas Vedder.
     attuale: false
 timeline:
   - periodo: 2006–2012

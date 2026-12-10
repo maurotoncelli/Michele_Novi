@@ -19,6 +19,8 @@ const nextConfig: NextConfig = {
       // Un solo indirizzo pubblico: l'apice va su www.
       { source: "/", has: [{ type: "host", value: "michelenovi.it" }], destination: "https://www.michelenovi.it/", permanent: true },
       { source: "/:path+", has: [{ type: "host", value: "michelenovi.it" }], destination: "https://www.michelenovi.it/:path+", permanent: true },
+      { source: "/", has: [{ type: "host", value: "michele-novi-sito.vercel.app" }], destination: "https://www.michelenovi.it/", permanent: true },
+      { source: "/:path+", has: [{ type: "host", value: "michele-novi-sito.vercel.app" }], destination: "https://www.michelenovi.it/:path+", permanent: true },
       // Cartelle IT raggiunte con prefisso EN → slug tradotto (canonical unico)
       ...redirects,
     ];

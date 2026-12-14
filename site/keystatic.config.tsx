@@ -58,6 +58,13 @@ const immagine = (label: string, dir: string, description?: string) =>
     { label, description },
   );
 
+const dallaLibreria = (label: string) =>
+  fields.relationship({
+    label,
+    collection: "media",
+    description: "Usa la foto e i testi alternativi della libreria al posto del caricamento diretto. Seleziona solo foto autorizzate alla pubblicazione.",
+  });
+
 const AREE = [
   { label: "Spalla", value: "spalla" },
   { label: "Arto superiore (gomito, mano)", value: "arto-superiore" },
@@ -94,7 +101,7 @@ export default config({
   ui: {
     brand: { name: "Michele Novi — Sito" },
     navigation: {
-      Sito: ["settings", "home", "profilo", "cosaCuro", "disegni"],
+      Sito: ["settings", "home", "profilo", "cosaCuro", "media", "disegni"],
       Contenuti: ["patologie", "sedi", "approfondimenti", "pubblicazioni", "faq", "recensioni"],
     },
   },
@@ -160,15 +167,18 @@ export default config({
         inEvidenza: fields.array(
           fields.object({
             anno: fields.text({ label: "Anno" }),
+            annoEn: fields.text({ label: "Periodo in inglese (se diverso)" }),
             titolo: testo("Titolo"),
             testo: testo("Una riga", { multiline: true }),
             attuale: fields.checkbox({ label: "Incarico attuale (in Chi sono va in grande)", defaultValue: false }),
           }),
           { label: "In evidenza (fellowship, incarichi)", description: "Dal più recente al meno recente: la home le scorre così. In Chi sono l'incarico attuale resta in grande.", itemLabel: (p) => `${p.fields.anno.value} — ${p.fields.titolo.fields.it.value}` },
         ),
+        salaMedia: dallaLibreria("Foto operativa accanto all’incarico attuale"),
         timeline: fields.array(
           fields.object({
             periodo: fields.text({ label: "Periodo" }),
+            periodoEn: fields.text({ label: "Periodo in inglese (se diverso)" }),
             tipo: fields.select({
               label: "Barra",
               options: [
@@ -180,19 +190,24 @@ export default config({
             }),
             titolo: testo("Cosa"),
             luogo: fields.text({ label: "Dove" }),
+            luogoEn: fields.text({ label: "Dove in inglese (se diverso)" }),
           }),
           { label: "Percorso (barre in Chi sono)", itemLabel: (p) => `${p.fields.periodo.value} · ${p.fields.tipo.value} — ${p.fields.titolo.fields.it.value}` },
         ),
         docenza: fields.array(
-          fields.object({ periodo: fields.text({ label: "Periodo" }), testo: testo("Cosa") }),
-          { label: "Docenza e società", itemLabel: (p) => p.fields.testo.fields.it.value },
+          fields.object({ periodo: fields.text({ label: "Periodo" }), testo: testo("Cosa", { multiline: true }) }),
+          { label: "Docenza", itemLabel: (p) => p.fields.testo.fields.it.value },
         ),
-        societa: fields.array(fields.text({ label: "Società scientifica" }), {
+        societa: fields.array(fields.object({
+          nome: fields.text({ label: "Società scientifica", validation: { isRequired: true } }),
+          url: fields.url({ label: "Sito ufficiale" }),
+        }), {
           label: "Società scientifiche",
-          itemLabel: (p) => p.value,
+          itemLabel: (p) => p.fields.nome.value,
         }),
+        visitaMedia: dallaLibreria("Foto della visita dalla libreria"),
         visita: immagine("Foto della visita (accanto ai passi, non la lastra del percorso)", "profilo"),
-        comeValuto: testo("Come valuto (paragrafo)", { multiline: true }),
+        comeValuto: testo("Come valuto (prima frase come titolo, poi introduzione)", { multiline: true }),
         comeValutoPassi: fields.array(
           fields.object({
             titolo: testo("Titolo"),
@@ -301,6 +316,18 @@ export default config({
   },
 
   collections: {
+    media: collection({
+      label: "Libreria media",
+      slugField: "slug",
+      path: "content/media/*/",
+      format: { data: "yaml" },
+      schema: {
+        slug: fields.slug({ name: { label: "Nome della foto" } }),
+        file: fields.image({ label: "Foto (WebP, JPEG, PNG o AVIF)", validation: { isRequired: true } }),
+        alt: testo("Testo alternativo", { required: true }),
+      },
+    }),
+
     patologie: collection({
       label: "Cosa curo",
       slugField: "slug",
@@ -334,6 +361,7 @@ export default config({
           label: "Pubblicazioni correlate",
           itemLabel: (p) => p.value ?? "",
         }),
+        immagineMedia: dallaLibreria("Immagine dalla libreria"),
         immagine: immagine("Immagine", "patologie"),
         seo,
       },
@@ -443,6 +471,7 @@ export default config({
         data: fields.date({ label: "Data", validation: { isRequired: true } }),
         aggiornato: fields.date({ label: "Aggiornato il" }),
         lead: testo("Lead", { multiline: true }),
+        copertinaMedia: dallaLibreria("Copertina dalla libreria"),
         copertina: immagine("Immagine in anteprima", "approfondimenti"),
         corpo: fields.markdoc({ label: "Corpo (IT)" }),
         corpoEn: fields.markdoc({ label: "Corpo (EN)" }),

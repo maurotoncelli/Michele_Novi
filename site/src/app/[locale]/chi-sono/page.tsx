@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { href, isLocale, type Locale } from "@/i18n/routing";
 import { getMessages, pick } from "@/i18n";
-import { annoPercorso, getProfilo, getPubblicazioni, getSedi, getSettings, tipoPercorso } from "@/lib/content";
+import { annoPercorso, fotoMedia, getProfilo, getPubblicazioni, getSedi, getSettings, tipoPercorso } from "@/lib/content";
 import { VideoLastra } from "@/components/ui/VideoLastra";
 import { breadcrumbJsonLd, buildMetadata, physicianJsonLd } from "@/lib/seo";
 import { JsonLd } from "@/components/JsonLd";
@@ -55,19 +55,21 @@ export default async function ChiSonoPage({ params }: PageProps<"/[locale]/chi-s
     voci: (p.timeline ?? [])
       .filter((t) => tipoPercorso(t) === b.id)
       .slice()
-      .sort((a, b2) => annoPercorso(a.periodo) - annoPercorso(b2.periodo))
-      .map((t) => ({ periodo: t.periodo, titolo: pick(t.titolo, l), luogo: t.luogo })),
+      .sort((a, b2) => annoPercorso(b2.periodo) - annoPercorso(a.periodo))
+      .map((t) => ({
+        periodo: l === "en" && t.periodoEn ? t.periodoEn : t.periodo,
+        titolo: pick(t.titolo, l),
+        luogo: l === "en" && t.luogoEn ? t.luogoEn : t.luogo,
+      })),
   }));
 
   const ritratto = srcMedia(p.ritratto?.src, "profilo");
   const manifesto = pick(p.comeValuto, l) ? spezza(pick(p.comeValuto, l)) : null;
   const passi = (p.comeValutoPassi ?? []).filter((v) => pick(v.titolo, l));
   const visitaFoto = srcMedia(p.visita?.src, "profilo");
-  // In grande va l'incarico di oggi (flag in Keystatic; in mancanza, l'anno che inizia con "dal", poi l'ultima).
-  // Le altre restano nell'ordine del contenuto: dal più recente al meno recente.
+  const sala = await fotoMedia(p.salaMedia);
   const tappe = (p.inEvidenza ?? []).filter((v) => pick(v.titolo, l));
-  const oggi = tappe.find((v) => v.attuale) ?? tappe.find((v) => /^(dal|since)\s/i.test(v.anno ?? "")) ?? tappe.at(-1);
-  const altre = tappe.filter((v) => v !== oggi);
+  const oggi = tappe.find((v) => v.attuale) ?? tappe.find((v) => /^(dal|since)\s/i.test(v.anno ?? ""));
   const oggiAnno = oggi?.anno?.match(/\d{4}/)?.[0] ?? oggi?.anno ?? "";
   const aperturaParagrafi = pick(p.apertura, l)
     .split(/\n+/)
@@ -122,13 +124,12 @@ export default async function ChiSonoPage({ params }: PageProps<"/[locale]/chi-s
 
       {/* 2. Come valuto: la frase forte come titolo; sotto, una foto di visita (non la lastra del percorso in home) e i tre passi. */}
       {manifesto && (
-        <Sezione eyebrow={m.chiSono.comeValuto} titolo={manifesto.titolo} lead={(passi.length && manifesto.resto ? spezza(manifesto.resto).titolo : manifesto.resto) || undefined} tinta="osso">
+        <Sezione eyebrow={m.chiSono.comeValuto} titolo={manifesto.titolo} lead={manifesto.resto || undefined} tinta="osso">
           {(passi.length > 0 || visitaFoto) && (
             <div className="grid gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-16">
-              {/* Da lg la foto prende l'altezza dei passi: bordo alto e basso allineati ai fili dell'elenco. */}
               {visitaFoto && (
-                <Reveal className="lg:h-full">
-                  <VideoLastra foto={visitaFoto} alt={pick(p.visita?.alt, l) || m.chiSono.comeValuto} ratio="4/3" sizes="(min-width: 1024px) 34vw, 100vw" className="lg:aspect-auto lg:h-full lg:min-h-[18rem]" />
+                <Reveal className="w-full max-w-sm self-center justify-self-center">
+                  <VideoLastra foto={visitaFoto} alt={pick(p.visita?.alt, l) || m.chiSono.comeValuto} ratio="4/5" sizes="(min-width: 420px) 24rem, 94vw" />
                 </Reveal>
               )}
               {passi.length > 0 && (
@@ -152,7 +153,7 @@ export default async function ChiSonoPage({ params }: PageProps<"/[locale]/chi-s
         </Sezione>
       )}
 
-      {/* 3. Oggi in grande (dove opera), le altre tappe dal più recente. */}
+      {/* 3. Solo l'incarico attuale: le fellowship sono già nel curriculum. */}
       {oggi && (
         <Sezione eyebrow={m.chiSono.inEvidenzaEyebrow} titolo={m.chiSono.inEvidenza} misura="varco">
           <div className="grid gap-14 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-24">
@@ -162,27 +163,16 @@ export default async function ChiSonoPage({ params }: PageProps<"/[locale]/chi-s
               </span>
               <div className="relative pt-[clamp(4rem,10vw,9rem)]">
                 <p className="eyebrow text-rame">
-                  {m.chiSono.inEvidenzaOggi} · {oggi.anno}
+                  {m.chiSono.inEvidenzaOggi} · {l === "en" && oggi.annoEn ? oggi.annoEn : oggi.anno}
                 </p>
                 <h3 className="display-m mt-4">{pick(oggi.titolo, l)}</h3>
                 <p className="lead mt-5 max-w-xl">{pick(oggi.testo, l)}</p>
               </div>
             </Reveal>
-            {altre.length > 0 && (
-              <div className="lg:pt-[clamp(4rem,10vw,9rem)]">
-                <p className="eyebrow mb-5">{m.chiSono.inEvidenzaTappe}</p>
-                <ol className="divide-y divide-linea border-t border-linea">
-                  {altre.map((v, i) => (
-                    <Reveal key={i} as="li" delay={i * 90} className="grid grid-cols-[5.5rem_minmax(0,1fr)] gap-4 py-6">
-                      <span className="eyebrow pt-1.5 text-rame">{v.anno}</span>
-                      <div className="min-w-0">
-                        <h3 className="text-[1.2rem] leading-snug">{pick(v.titolo, l)}</h3>
-                        {pick(v.testo, l) && <p className="mt-1.5 text-[0.95rem] leading-relaxed text-grafite">{pick(v.testo, l)}</p>}
-                      </div>
-                    </Reveal>
-                  ))}
-                </ol>
-              </div>
+            {sala && (
+              <Reveal className="self-center">
+                <VideoLastra foto={sala.src} alt={pick(sala.alt, l)} ratio="4/3" sizes="(min-width: 1024px) 40vw, 94vw" />
+              </Reveal>
             )}
           </div>
         </Sezione>
@@ -190,7 +180,7 @@ export default async function ChiSonoPage({ params }: PageProps<"/[locale]/chi-s
 
       {/* 4. Il percorso, anno per anno: le tre barre. */}
       {barre.some((b) => b.voci.length > 0) && (
-        <Sezione eyebrow={m.chiSono.percorsoEyebrow} titolo={m.chiSono.percorso} tinta="osso">
+        <Sezione eyebrow={m.chiSono.percorsoEyebrow} tinta="osso">
           <TestoEspandibile modo="blocco" sfondo="campo" more={m.cta.leggiTutto} less={m.cta.riduci}>
             <BarrePercorso barre={barre} />
           </TestoEspandibile>
@@ -205,7 +195,7 @@ export default async function ChiSonoPage({ params }: PageProps<"/[locale]/chi-s
       )}
 
       {/* 6. Insegno · Territorio · Società: testo, non scatole. */}
-      {((p.docenza && p.docenza.length > 0) || pick(p.territorio, l)) && (
+      {(p.docenza.length > 0 || pick(p.territorio, l) || p.societa.length > 0) && (
         <Sezione tinta="osso">
           <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,0.7fr)] lg:gap-16">
             {p.docenza && p.docenza.length > 0 && (
@@ -224,7 +214,7 @@ export default async function ChiSonoPage({ params }: PageProps<"/[locale]/chi-s
             {pick(p.territorio, l) && (
               <Reveal delay={90}>
                 <p className="eyebrow">{m.chiSono.territorio}</p>
-                <p className="mt-5 text-[1.05rem] leading-relaxed">{pick(p.territorio, l)}</p>
+                <p className="mt-5 whitespace-pre-line text-[1.05rem] leading-relaxed">{pick(p.territorio, l)}</p>
               </Reveal>
             )}
             {p.societa && p.societa.length > 0 && (
@@ -232,7 +222,9 @@ export default async function ChiSonoPage({ params }: PageProps<"/[locale]/chi-s
                 <p className="eyebrow">{m.chiSono.societa}</p>
                 <ul className="mt-5 space-y-1.5 text-[1.05rem]">
                   {p.societa.map((x) => (
-                    <li key={x}>{x}</li>
+                    <li key={x.nome}>
+                      {x.url ? <a className="inline-flex min-h-11 items-center text-petrolio underline underline-offset-4" href={x.url}>{x.nome}</a> : x.nome}
+                    </li>
                   ))}
                 </ul>
               </Reveal>

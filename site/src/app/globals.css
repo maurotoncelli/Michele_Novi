@@ -699,10 +699,11 @@ a.osso:hover,
   padding-top: 1.6rem;
   margin-top: 3.2rem;
 }
-.testo-metodo > article > h2:not(:last-of-type):not(:has(+ .affiancati)):not(:has(+ p + .affiancati)) {
+/* Anche l'ultimo titolo è un capitolo se alla frase segue un paragrafo. */
+.testo-metodo > article > h2:has(+ blockquote + p) {
   counter-increment: capitolo;
 }
-.testo-metodo > article > h2:not(:last-of-type):not(:has(+ .affiancati)):not(:has(+ p + .affiancati))::before {
+.testo-metodo > article > h2:has(+ blockquote + p)::before {
   content: counter(capitolo, decimal-leading-zero);
   display: block;
   margin-bottom: 0.65rem;
@@ -711,7 +712,7 @@ a.osso:hover,
   letter-spacing: 0.16em;
   color: var(--color-petrolio);
 }
-.testo-metodo > article > h2:last-of-type {
+.testo-metodo > article > h2:last-of-type:not(:has(+ blockquote + p)) {
   font-size: 0.72rem;
   font-weight: 600;
   letter-spacing: 0.16em;
@@ -728,7 +729,7 @@ a.osso:hover,
   line-height: 1.25;
   max-width: 28rem;
 }
-.testo-metodo > article > h2:last-of-type + blockquote {
+.testo-metodo > article > h2:last-of-type + blockquote:last-child {
   font-size: 1.9rem;
   line-height: 1.2;
   max-width: 18rem;

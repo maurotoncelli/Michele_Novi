@@ -3,7 +3,7 @@ domanda:
   it: Posso operarmi in ospedale pubblico?
   en: Can I have surgery in the public hospital?
 risposta:
-  it: Sì. Molti interventi si fanno a Fucecchio in regime SSN. Il percorso pubblico passa dal medico curante e dal CUP regionale, non dalla mia segreteria; in visita ti spiego come muoverti.
-  en: Yes. Many operations are performed in Fucecchio under the NHS. The public pathway goes through your GP and the regional booking centre, not through my office; at the visit I explain how to proceed.
+  it: Sì. Molti interventi sono eseguiti a Fucecchio in regime SSN. In visita ti spiegherò come funziona il percorso di preospedalizzazione. Verrai contattato poi direttamente dalla struttura sanitaria.
+  en: Yes. Many operations are performed in Fucecchio under the Italian National Health Service. At your consultation I will explain the pre-admission process. The hospital will then contact you directly.
 contesto: contatti
 peso: 3

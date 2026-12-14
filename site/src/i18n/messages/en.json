@@ -38,8 +38,8 @@
     "introEyebrow": "Clinical profile",
     "patologieEyebrow": "Conditions treated",
     "cosaCuroTitolo": "The shoulder.",
-    "cosaCuroRestoTitolo": "Elbow and hand, hip and knee, sports.",
-    "cosaCuroRestoLead": "Elbow and hand belong to the same work. Hip and knee are treated in hospital.",
+    "cosaCuroRestoTitolo": "Elbow, wrist and hand, hip and knee, sports.",
+    "cosaCuroRestoLead": "Elbow, wrist and hand belong to the same work. Hip and knee are treated in hospital.",
     "doveTitolo": "Where I see patients and where I operate.",
     "doveLead": "You always book through the same number, whichever the facility.",
     "visito": "Consultations",
@@ -64,11 +64,9 @@
   },
   "chiSono": {
     "titolo": "About",
-    "inEvidenza": "Current post and training.",
-    "inEvidenzaEyebrow": "Today and the milestones",
+    "inEvidenza": "Current appointment.",
+    "inEvidenzaEyebrow": "Hospital practice",
     "inEvidenzaOggi": "Today",
-    "inEvidenzaTappe": "The milestones, in order",
-    "percorso": "The path, year by year.",
     "percorsoEyebrow": "Training and work",
     "esperienze": "Work experience",
     "fellowship": "International fellowships",
@@ -77,7 +75,7 @@
     "societa": "Scientific societies",
     "pubblicazioni": "Scientific publications.",
     "comeValuto": "How I assess",
-    "territorio": "Community",
+    "territorio": "Conferences and community",
     "lingue": "Languages",
     "apri": "Open",
     "chiudi": "Close"
@@ -232,7 +230,7 @@
     "homeDescription": "Orthopaedic surgeon specialising in shoulder, elbow and upper limb. Consultations and surgery in Fucecchio, Pisa and Peccioli, Tuscany. One number for every location.",
     "approfondimentiDescription": "Notes from Dr Michele Novi's clinical work: orthopaedics and shoulder surgery explained for people coming to a consultation.",
     "doveDescription": "The facilities in Tuscany where Dr Michele Novi sees patients and operates.",
-    "cosaCuroDescription": "Shoulder, elbow and hand, sports trauma, arthroscopy. What Dr Michele Novi treats.",
+    "cosaCuroDescription": "Shoulder, elbow, wrist and hand, sports trauma, arthroscopy. What Dr Michele Novi treats.",
     "contattiDescription": "One office to book a consultation with Dr Michele Novi."
   },
   "a11y": {

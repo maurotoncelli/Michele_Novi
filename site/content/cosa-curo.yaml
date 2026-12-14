@@ -23,17 +23,17 @@ sintomi:
       it: Dolore al gomito sotto sforzo
       en: Elbow pain under load
     patologia: arto-superiore
-    tema: Epicondilite
+    tema: Epicondilite ed epitrocleite
   - testo:
       it: Una caduta sulla mano
       en: A fall onto the hand
     patologia: arto-superiore
-    tema: Polso e scafoide
+    tema: Polso e fratture dello scafoide
   - testo:
       it: Formicolio alle dita, un dito che scatta
       en: Tingling fingers, a finger that catches
     patologia: arto-superiore
-    tema: Tendini e nervi
+    tema: Tendini e nervi della mano
   - testo:
       it: Dolore da sovraccarico nello sport
       en: Overuse pain from sport

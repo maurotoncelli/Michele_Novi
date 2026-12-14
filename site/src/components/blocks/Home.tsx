@@ -330,7 +330,7 @@ export function FasciaPercorso({ profilo, home, locale }: { profilo: Profilo; ho
   const m = getMessages(locale);
   const tappe = (profilo.inEvidenza ?? [])
     .filter((v) => pick(v.titolo, locale))
-    .map((v) => ({ anno: v.anno ?? "", titolo: pick(v.titolo, locale), testo: pick(v.testo, locale) }));
+    .map((v) => ({ anno: locale === "en" && v.annoEn ? v.annoEn : v.anno, titolo: pick(v.titolo, locale), testo: pick(v.testo, locale) }));
   if (!tappe.length) return null;
   const lavoro = home?.lavoro;
   const lead = pick(home?.percorso, locale) || m.home.fiduciaLead;

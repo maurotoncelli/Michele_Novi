@@ -33,10 +33,21 @@ export const getSettings = cache(async (): Promise<Settings> => {
   return s;
 });
 
+// Gli originali della libreria restano accanto alla scheda Keystatic, fuori da public.
+const getMedia = cache(async () => {
+  const entries = await reader.collections.media.all();
+  return new Map(entries.map(({ slug, entry }) => [slug, entry]));
+});
+
+export async function fotoMedia(slug: string | null) {
+  const foto = slug && (await getMedia()).get(slug);
+  return foto && foto.file ? { src: `/images/media/${slug}`, alt: foto.alt } : null;
+}
+
 export const getProfilo = cache(async (): Promise<Profilo> => {
   const p = await reader.singletons.profilo.read();
   if (!p) throw new Error("content/profilo.yaml mancante");
-  return p;
+  return { ...p, visita: (await fotoMedia(p.visitaMedia)) ?? p.visita };
 });
 
 export const getHome = cache(async (): Promise<Home> => {
@@ -113,7 +124,10 @@ export function srcDisegno(catalogo: CatalogoDisegni, id: string | null | undefi
 
 export const getPatologie = cache(async (): Promise<Patologia[]> => {
   const all = await reader.collections.patologie.all();
-  return all.map(({ slug, entry }) => ({ ...entry, slug })).sort(peso);
+  const pagine = await Promise.all(all.map(async ({ slug, entry }) => ({
+    ...entry, slug, immagine: (await fotoMedia(entry.immagineMedia)) ?? entry.immagine,
+  })));
+  return pagine.sort(peso);
 });
 
 /** Risolve per slug IT o, se locale EN, per slugEn. */
@@ -149,10 +163,21 @@ export const getPubblicazione = cache(async (slug: string): Promise<Pubblicazion
 
 export const getNote = cache(async (): Promise<Nota[]> => {
   const all = await reader.collections.approfondimenti.all();
-  return all
-    .map(({ slug, entry }) => ({ ...entry, slug }))
-    .filter((n) => n.pubblicato)
-    .sort((a, b) => (b.data ?? "").localeCompare(a.data ?? ""));
+  const note = await Promise.all(all.filter(({ entry }) => entry.pubblicato).map(async ({ slug, entry }) => ({
+    ...entry, slug, copertina: (await fotoMedia(entry.copertinaMedia)) ?? entry.copertina,
+  })));
+  return note.sort((a, b) => (b.data ?? "").localeCompare(a.data ?? ""));
+});
+
+/** Solo foto associate a contenuti pubblici, mai la libreria intera né le bozze. */
+export const getMediaPubblici = cache(async () => {
+  const [media, profilo, patologie, note] = await Promise.all([getMedia(), getProfilo(), getPatologie(), getNote()]);
+  const usati = new Set([
+    profilo.visitaMedia, profilo.salaMedia,
+    ...patologie.map((p) => p.immagineMedia),
+    ...note.map((n) => n.copertinaMedia),
+  ]);
+  return new Map([...media].filter(([slug, entry]) => usati.has(slug) && entry.file));
 });
 
 export const getNota = cache(async (slug: string, locale: Locale): Promise<Nota | null> => {

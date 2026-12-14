@@ -4,24 +4,22 @@ import { config, collection, singleton, fields } from "@keystatic/core";
  * Schema dei contenuti. Unica fonte di verità per tutto ciò che appare a schermo
  * (vedi ../bibbia/09_tecnica.md → "Principio: tutto è dato").
  *
- * - Sviluppo: KEYSTATIC_STORAGE=local → scrive su content/.
- * - Produzione: GitHub → ogni salvataggio da /keystatic è un commit, Vercel rideploya.
+ * - Sviluppo senza progetto Cloud: scrive su content/.
+ * - Online: Keystatic Cloud gestisce l'accesso al progetto GitHub dedicato.
  *
  * Ogni testo ha campo IT e campo EN affiancati. Il sito non duplica mai file per lingua.
  */
 
-const storage =
-  process.env.KEYSTATIC_STORAGE === "github"
-    ? ({
-        kind: "github",
-        repo: {
-          owner: process.env.KEYSTATIC_GITHUB_OWNER ?? "",
-          name: process.env.KEYSTATIC_GITHUB_REPO ?? "",
-        },
-        // Il repo contiene anche bibbia/ e fonti/: il sito sta nella sottocartella site/.
-        pathPrefix: process.env.KEYSTATIC_PATH_PREFIX ?? "site",
-      } as const)
-    : ({ kind: "local" } as const);
+// L'identificativo team/progetto è pubblico e deve essere identico nel browser e sul server.
+const project = process.env.NEXT_PUBLIC_KEYSTATIC_CLOUD_PROJECT?.trim();
+if (project && !/^[\w-]+\/[\w-]+$/.test(project)) {
+  throw new Error("NEXT_PUBLIC_KEYSTATIC_CLOUD_PROJECT deve avere il formato team/progetto");
+}
+
+// Il reader del sito può leggere i file anche in una build senza pannello.
+// Le rotte di amministrazione locale invece sono riservate a next dev.
+export const pannelloLocale = !project && process.env.NODE_ENV === "development";
+export const pannelloAttivo = Boolean(project) || pannelloLocale;
 
 /** Testo breve bilingue. */
 const testo = (label: string, opts?: { multiline?: boolean; description?: string; required?: boolean }) =>
@@ -90,7 +88,9 @@ const SEGNI = [
 ].map((v) => ({ label: v, value: v }));
 
 export default config({
-  storage,
+  ...(project
+    ? { storage: { kind: "cloud" as const, pathPrefix: "site" }, cloud: { project } }
+    : { storage: { kind: "local" as const } }),
   ui: {
     brand: { name: "Michele Novi — Sito" },
     navigation: {

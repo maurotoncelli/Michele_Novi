@@ -74,9 +74,15 @@ export default async function SedePage({ params }: PageProps<"/[locale]/dove/[sl
   if (sede.infiltrazioni && sede.visite) fatti.push({ segno: "protesi", label: m.dove.infiltrazioni });
   if (sede.ecografo) fatti.push({ segno: "eco", label: m.dove.ecografo });
 
-  const info: { segno: NomeSegno; titolo: string; testo: string }[] = [
-    { segno: "orologio", titolo: m.dove.prenota, testo: `${m.dove.prenotaTesto}${pick(sede.orari, l) ? `\n${pick(sede.orari, l)}` : `\n${m.dove.suAppuntamento}`}` },
-  ];
+  const info: { segno: NomeSegno; titolo: string; testo: string }[] = [];
+  // Nelle sedi solo chirurgia / ospedale non mostriamo «Come si prenota» (passa dal CUP / struttura).
+  if (sede.visite) {
+    info.push({
+      segno: "orologio",
+      titolo: m.dove.prenota,
+      testo: `${m.dove.prenotaTesto}${pick(sede.orari, l) ? `\n${pick(sede.orari, l)}` : `\n${m.dove.suAppuntamento}`}`,
+    });
+  }
   const arrivare = pick(sede.comeArrivare, l);
   if (arrivare) info.push({ segno: "pin", titolo: m.dove.comeArrivare, testo: arrivare });
   const accessoRaw = pick(sede.accessibilita, l);
@@ -138,14 +144,15 @@ export default async function SedePage({ params }: PageProps<"/[locale]/dove/[sl
 
       <div className="contenitore grid gap-10 py-12 md:grid-cols-[1fr_minmax(0,1.1fr)] md:items-start md:gap-14 md:py-16">
         <Reveal>
-          <h2 className="display-m">{m.dove.cosaFaccioQui}</h2>
-          <p className="mt-3 whitespace-pre-line text-[1.02rem] leading-relaxed text-grafite">{pick(sede.ruolo, l)}</p>
-          <div className="mt-10 grid gap-8 sm:grid-cols-2 sm:gap-x-10 sm:gap-y-12">
-            {info.map((x) => (
-              <Fatto key={x.titolo} segno={x.segno} titolo={x.titolo} testo={x.testo} />
-            ))}
-          </div>
-          <div className="mt-8 flex flex-wrap gap-2">
+          {/* «Cosa faccio qui» tolto su richiesta: restano tag (visite/ecografo…) e info logistiche. */}
+          {info.length > 0 && (
+            <div className="grid gap-8 sm:grid-cols-2 sm:gap-x-10 sm:gap-y-12">
+              {info.map((x) => (
+                <Fatto key={x.titolo} segno={x.segno} titolo={x.titolo} testo={x.testo} />
+              ))}
+            </div>
+          )}
+          <div className={`${info.length > 0 ? "mt-8" : ""} flex flex-wrap gap-2`}>
             <a href={maps} target="_blank" rel="noopener noreferrer" className="btn btn-petrolio">
               <Segno nome="pin" size={18} />
               {m.cta.vediSuMaps}

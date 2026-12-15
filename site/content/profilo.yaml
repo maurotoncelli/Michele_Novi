@@ -205,8 +205,8 @@ comeValutoPassi:
       it: Ascolto ed esame clinico
       en: Listening and clinical examination
     testo:
-      it: "La storia dei sintomi, il movimento, la forza e la funzionalità della spalla."
-      en: The history of your symptoms and an assessment of shoulder movement, strength and function.
+      it: "La storia dei sintomi, il movimento, la forza e la funzionalità dell'articolazione."
+      en: The history of your symptoms and an assessment of joint movement, strength and function.
   - titolo:
       it: Valutazione diagnostica
       en: Diagnostic assessment

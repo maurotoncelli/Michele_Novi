@@ -1,7 +1,33 @@
 # Handoff
 
-> Prima lettura per una chat nuova. Workspace: `/Volumes/Siti web/Michele Novi/Hero 1` (e worktree `Hero 2`).  
-> Aggiornato: **10 dicembre 2026**, pomeriggio. Sito su `https://www.michelenovi.it` (l'apice reindirizza). `info@michelenovi.it` in contatti, piè di pagina e JSON-LD; il form la ha come destinazione ma **non parte**: manca `RESEND_API_KEY` su Vercel. `robots.txt` aperto solo su www; `llms.txt` ha anche ORCID, Scopus, contatti e le cinque FAQ.
+> **15 dicembre 2026 — correzioni flash WhatsApp di Michele (CRM interazione 131).** Peccioli: parcheggio Multipiano antistante gratuito la prima ora. Tolta la sezione «Cosa faccio qui» dalle pagine sede (restano tag ed info logistiche). Su sedi solo-chirurgia/ospedale (CESAT Fucecchio) tolto «Come si prenota». In Come valuto: «funzionalità dell'articolazione» al posto di «della spalla». Solo file contenuti/UI sede; commit e push su `main` per Vercel.
+
+
+> **14 dicembre 2026 — copia principale** `/Volumes/Siti web/Michele Novi/Hero 1`. La cartella superiore è solo un contenitore. Sito e comandi npm in `Hero 1/site`, accessi in `Hero 1/RISERVATO/ACCESSI.md`, documentazione in `Hero 1/bibbia`. Ramo `home-hero-wide`, `main` e `origin/main` a `bd47ed2`; non entrare in `Hero 2` se non richiesto. Le note di settembre/novembre sotto sono storiche.
+>
+> **14/12 ore 12:36 — Anca e ginocchio online.** Mail aggiuntiva di Michele: testo IT integrale, traduzione EN e pubblicazione immediata autorizzate da Mauro. Commit `bd47ed2`, solo `site/content/patologie/anca-e-ginocchio/{index,corpoEn}.mdoc`, inclusi metadati SEO. URL, FAQ e pubblicazione scientifica invariati. Vercel `dpl_BeVKPri4mCgxJDNbEhUCQjJ5VpJV` Ready su entrambi i domini. Chrome: testi e sommario verificati in locale a 320/390/768/1440 px; entrambe le pagine pubbliche 200, otto paragrafi e quattro voci del sommario con destinazioni valide. Da rivedere separatamente il menu generale: in locale il pulsante esce a destra di 15 px a 320 px IT (anche in home e Cosa curo) e di 7 px a 768 px EN.
+>
+> **14/12 ore 12:25 — Correzioni 2 online.** Mauro ha autorizzato la pubblicazione e confermato liberatoria della foto di visita e validazione dei testi clinici inglesi. Commit `5ad75a8` pubblicato su `main`, Vercel Production `dpl_7mrDci2Kip4nBtmpxsEGtqpsMJeM` Ready su [www.michelenovi.it](https://www.michelenovi.it/it) e dominio senza www. Lint, typecheck e build isolata dei soli file selezionati superati (122 pagine, avviso preesistente `metadataBase`). Verificati online 16 URL IT/EN con i nuovi contenuti e `/keystatic` (200), immagini visita e sala e ottimizzazione della visita (200 WebP); media non selezionato `congressi` e `/bozze.html` non pubblici (404). Nessuna scrittura via pannello. Restano locali la variante hero, le bozze, le altre immagini estranee alla revisione, script, documenti e manuali. La libreria indicata come futura nei PDF è ora disponibile.
+>
+> **Accesso Michele, 14/12 — [progetto Keystatic Cloud](https://keystatic.cloud/teams/michele-novi/project/sito).** Mauro ha autorizzato la GitHub App; unico repository selezionabile `maurotoncelli/Michele_Novi`. Collegato il progetto, consentita solo l'origine `https://www.michelenovi.it`, accesso Cloud locale disattivato. In Vercel `atstudio/michele-novi-sito`, Production: `NEXT_PUBLIC_KEYSTATIC_CLOUD_PROJECT=michele-novi/sito`. Prefisso `site` nel codice. Il commit `db6629f` comprende solo la configurazione e le due rotte del pannello.
+>
+> **Invito Keystatic 14/12:** su conferma esplicita di Mauro inviato alla Gmail «Lavoro + privato» indicata in `03_sedi_e_contatti.md`, ruolo Contributor (solo contenuti). [Users](https://keystatic.cloud/teams/michele-novi/users) conferma «Invite sent», in attesa di accettazione, scadenza 21/12/2026. Non duplicare.
+>
+> **Verifica online 14/12:** deploy Vercel `db6629f` Ready, dominio assegnato. Da visitatore, [pannello](https://www.michelenovi.it/keystatic) con pulsante «Log in with Keystatic Cloud» a 390 e 1440 px e profilo IT/EN 200, senza la nuova foto. Con l'account di Mauro il login Cloud apre la dashboard su `main`. Nessuna modifica o prova di salvataggio via pannello; accesso personale di Michele da verificare dopo l'accettazione. Lint, typecheck e build isolata superati. Manuali A4 e telefono rigenerati e controllati con le istruzioni Cloud.
+>
+> **Correzioni 2** (`~/Downloads/CORREZIONI 2 SITO DR NOVI.pptx`, 17 slide): aggiornati IT/EN profilo e CV (Pisa 2018–19 come da slide, diverso da vecchie note), docenza e link alle società, spalla, gomito/polso/mano, FAQ chirurgia e contatti, prima visita con RX e URL invariati. Tolti i due paper solo da Attività chirurgica (slide 8); archivio intatto. Ripristinati i collegamenti dei sintomi e la numerazione dell'ultimo capitolo.
+>
+> **Media**: Keystatic → Libreria media (`site/content/media/`), selezione da profilo, patologie e approfondimenti. Solo le foto selezionate hanno una rotta statica `/images/media/[slug]`. Nove file da Drive `Novi Michele/Michele Novi + Mauro Toncelli/foto sito` + la foto in sala già presente sul sito. Usata `visita sfondo neutro.jpeg` in Come valuto; altre otto solo in libreria. `visita.webp` non scaricabile dal provider Drive (file solo online). Verificare l’autorizzazione prima di pubblicare altre immagini riconoscibili.
+>
+> **Prove locali**: lint, typecheck e build (122 pagine) riusciti; avviso Next `metadataBase` in build. Chrome a 320, 390 e 1440 px, 16 URL IT/EN a ciascuna larghezza, sommari, FAQ e immagini; pannello locale, scheda foto e campi relazione verificati in lettura. Nessuna verifica di scrittura in produzione.
+>
+> **Manuale per il dottore (14/12)**: `fonti/manuale/Manuale Michele Novi.pdf` (A4, 4 pagine) e `Manuale Michele Novi - telefono.pdf` (8 pagine), da `Manuale Michele Novi.md` con `node genera-manuale.mjs` nella stessa cartella. Sostituiscono la vecchia `Guida al sito.pdf` di novembre. Aggiornati profilo personale, ruolo Contributor, scadenza del primo invito, login e pubblicazione. Libreria media indicata come futura. Verificati margini, pagine, collegamenti e dati estratti con PDFKit. Password sempre su canale separato. Moduli futuri esclusi e senza prezzi.
+>
+> **Mail inviata 14/12/2026 ore 11:39.** Su richiesta di Mauro, «Aggiornamenti del sito, manuale di gestione e prossimi sviluppi» dal suo indirizzo professionale alla Gmail personale di Michele usata per Keystatic. Verificati destinatario e i due allegati in Inviata di Apple Mail. Non reinviare. Richiesta conferma della liberatoria e proposta revisione dei testi clinici EN prima della pubblicazione. Ricordate istruzioni WhatsApp e scadenza invito. Ultimo giro incluso, prossimi interventi a pagamento previo accordo. Offerte facoltative e indipendenti: 390 € per il 2027 (10 ore complessive e massimo 6 articoli forniti da Michele), 200 € per mezza giornata aggiuntiva di visite simulate con liberatorie, selezione, postproduzione, ottimizzazione e inserimento. In attesa di risposta.
+>
+> **Riferimenti interni:** CRM lavoro 64 confermato 31/08 e allegato tecnico 29/08: 1.500 €, giro di revisione, manutenzione a parte, mezza giornata di ritratti e ambienti, «nessuna foto stock». PDF principale JOB 0064 su Drive non scaricabile; nessuna tariffa extra riscontrata nel CRM/allegato. Mauro conferma tre shooting già svolti. Da chiarire la credenziale della casella con Mauro; registro non modificato. Nessun segreto in mail.
+>
+> **10 dicembre 2026**, pomeriggio. Dominio verificato su Resend. Il modulo parte da `Dott. Michele Novi <info@michelenovi.it>` (`RESEND_FROM` in produzione). Prova inviata a quella casella.
 >
 > Stesso pomeriggio. Ritratto di Chi sono: foto a colori in divisa, ritagliata un filo più stretta (`profilo/ritratto-michele.jpg`, 1180×1650). Prima era 1282×1920. La reception di San Verano è in `fonti/foto/sede-san-verano-interno.jpg` (1600×1067): la scheda sede non ha foto, quindi non è sul sito.
 >
@@ -303,8 +329,8 @@ Contatti di lavoro: [03_sedi_e_contatti.md](03_sedi_e_contatti.md).
 ```
 Leggi bibbia/HANDOFF.md e bibbia/DECISIONI.md, poi site/README.md
 e fonti/appunti/2026-09-21_upgrade-visivo.md.
-Workspace: Michele_Novi_Website. Il sito è in site/ (Next.js + Keystatic).
-Ramo di lavoro: versione-miaobau.
+Workspace: /Volumes/Siti web/Michele Novi/Hero 1. Il sito è in site/ (Next.js + Keystatic).
+Controlla il ramo con git status -sb in Hero 1. Non usare Hero 2 senza richiesta.
 Non usare _archivio/demo-sito-2026-09.
 Non rimettere trattini sotto i titoli né la cucitura. Niente librerie di animazione.
 La sezione si chiama Approfondimenti, mai «quaderno».

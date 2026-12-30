@@ -78,7 +78,7 @@ export function Header({ locale, homeHref, nome, ruolo, nav, tel, scrivi, a11y }
         {a11y.salta}
       </a>
       <header className="header-solido sticky top-0 z-50">
-        <div className="contenitore flex min-h-[4.5rem] items-center gap-2 sm:gap-4 md:min-h-[5.25rem] lg:gap-9 xl:gap-11">
+        <div className="mx-auto flex min-h-[4.5rem] w-full max-w-[92rem] items-center justify-between gap-3 px-5 sm:gap-5 sm:px-8 md:min-h-[5.25rem] lg:gap-10 lg:px-10 xl:gap-14 xl:px-12">
           <Link href={homeHref} className="group flex min-w-0 shrink-0 items-center gap-2.5 sm:gap-3.5" aria-label={nome}>
             <Logo width={30} height={36} className="h-8 w-[26px] shrink-0 text-petrolio transition-colors group-hover:text-profondo md:h-9 md:w-[30px]" />
             <span className="min-w-0 leading-tight">
@@ -87,13 +87,13 @@ export function Header({ locale, homeHref, nome, ruolo, nav, tel, scrivi, a11y }
             </span>
           </Link>
 
-          <nav className="hidden min-w-0 flex-1 items-center justify-center lg:flex lg:gap-x-6 xl:gap-x-8" aria-label="Principale">
+          <nav className="hidden min-w-0 flex-1 items-center justify-center lg:flex lg:gap-x-7 xl:gap-x-9 2xl:gap-x-11" aria-label="Principale">
             {nav.map((n) => voce(n))}
           </nav>
 
           {/* Con il menu in riga lo spazio non basta per due bottoni con testo: Scrivi resta icona, Chiama prende il testo da xl. Su mobile Chiama resta sempre visibile accanto al menu. */}
-          <div className="ml-auto flex shrink-0 items-center justify-end gap-1.5 sm:gap-2 lg:ml-0 xl:gap-2">
-            <div className="hidden md:block lg:mr-1 xl:mr-1.5">
+          <div className="ml-auto flex shrink-0 items-center justify-end gap-2 sm:gap-2.5 lg:ml-0 xl:gap-3">
+            <div className="hidden md:block">
               <LanguageSwitcher locale={locale} label={a11y.cambiaLingua} />
             </div>
             {tel && (

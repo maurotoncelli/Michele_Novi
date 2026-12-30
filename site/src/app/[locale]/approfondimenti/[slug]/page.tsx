@@ -99,12 +99,6 @@ export default async function NotaPage({ params }: PageProps<"/[locale]/approfon
           <p className="mt-5 text-sm text-grafite">{s.nome}</p>
         </Reveal>
 
-        {copertina && (
-          <Reveal className="relative mx-auto mt-10 aspect-[4/3] max-w-4xl overflow-hidden bg-osso-2">
-            <Image src={copertina} alt={pick(n.copertina?.alt, l) || pick(n.titolo, l)} fill priority sizes="(min-width: 1024px) 60rem, 100vw" className="object-cover" />
-          </Reveal>
-        )}
-
         <div className={sommario.length > 0 ? "grid gap-12 py-12 md:py-16 lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-20 xl:grid-cols-[17rem_minmax(0,1fr)]" : "mx-auto max-w-[42rem] py-12"}>
           {sommario.length > 0 && (
             <div className="lg:sticky lg:top-[calc(var(--header-h)+2.5rem)] lg:self-start">
@@ -112,6 +106,11 @@ export default async function NotaPage({ params }: PageProps<"/[locale]/approfon
             </div>
           )}
           <div className="min-w-0 max-w-[44rem]">
+            {copertina && (
+              <Reveal className="relative mb-10 aspect-[4/3] w-full overflow-hidden bg-osso-2">
+                <Image src={copertina} alt={pick(n.copertina?.alt, l) || pick(n.titolo, l)} fill priority sizes="(min-width: 1024px) 44rem, 100vw" className="object-cover" />
+              </Reveal>
+            )}
             <AvvisoLingua show={fallbackToIt} locale={l} />
             <TestoEspandibile modo="blocco" sfondo="campo" more={m.cta.leggiTutto} less={m.cta.riduci}>
               <div className="testo testo-articolo">{element}</div>

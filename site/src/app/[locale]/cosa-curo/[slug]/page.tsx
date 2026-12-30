@@ -122,17 +122,25 @@ export default async function PatologiaPage({ params }: PageProps<"/[locale]/cos
               <p className="eyebrow">{m.nav.pubblicazioni}</p>
               <h2 className="mt-3 text-[1.75rem] leading-tight">{m.cosaCuro.pubblicazioniCorrelate}</h2>
               <ul className="mt-6 divide-y divide-linea border-y border-linea">
-                {citati.map((x) => (
+                {citati.map((x) => {
+                  const breve = pick(x.titoloBreve, l);
+                  const principale = l === "en" ? x.titolo : breve || x.titolo;
+                  const originale = l === "en" ? "" : breve && x.titolo !== breve ? x.titolo : "";
+                  return (
                   <li key={x.slug}>
                     <Link href={href(l, { kind: "paper", slug: x.slug })} className="group grid grid-cols-[3.5rem_minmax(0,1fr)] gap-4 py-4">
                       <span className="pt-0.5 text-sm text-grafite">{x.anno}</span>
                       <span className="min-w-0">
-                        <span className="block text-[1.05rem] leading-snug group-hover:text-petrolio">{pick(x.titoloBreve, l) || x.titolo}</span>
+                        <span className="block text-[1.05rem] leading-snug group-hover:text-petrolio">{principale}</span>
+                        {originale && (
+                          <span className="mt-0.5 block text-sm italic text-grafite" lang="en">{originale}</span>
+                        )}
                         <span className="mt-1 block text-sm text-grafite">{x.rivista}</span>
                       </span>
                     </Link>
                   </li>
-                ))}
+                  );
+                })}
               </ul>
             </section>
           )}

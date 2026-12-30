@@ -132,6 +132,13 @@ timeline:
       en: "Peripheral Nerve Injury Unit, Royal National Orthopaedic Hospital (Dr M. Sinisi)"
     luogo: Londra
     luogoEn: London
+  - periodo: "2026"
+    tipo: formazione
+    titolo:
+      it: "Surgeon to surgeon con il Dr Philipp Valenti"
+      en: "Surgeon to surgeon with Dr Philipp Valenti"
+    luogo: Clinique Bizet, Parigi
+    luogoEn: Clinique Bizet, Paris
   - periodo: "2024"
     tipo: formazione
     titolo:
@@ -145,6 +152,13 @@ timeline:
       it: "Oxford Partial Knee Instructional Course"
       en: "Oxford Partial Knee Instructional Course"
     luogo: Oxford
+  - periodo: "2019"
+    tipo: formazione
+    titolo:
+      it: "Exatech Shoulder GPS Cadaver Lab — chirurgia protesica di spalla con navigazione TC-based"
+      en: "Exatech Shoulder GPS Cadaver Lab — shoulder replacement surgery with TC-based navigation"
+    luogo: Oxford, UK
+    luogoEn: Oxford, UK
   - periodo: "2016"
     tipo: formazione
     titolo:

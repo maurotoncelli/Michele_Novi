@@ -47,12 +47,18 @@ export async function ListaPubblicazioni({ pubblicazioni, locale, espandibile = 
   const riga = (p: Pubblicazione) => {
     const pdf = srcPaper(p.pdf);
     const articolo = hrefArticolo(p.doi, p.url);
+    const breve = pick(p.titoloBreve, locale);
+    const principale = locale === "en" ? p.titolo : breve || p.titolo;
+    const originale = locale === "en" ? "" : breve && p.titolo !== breve ? p.titolo : "";
     return (
       <li key={p.slug} className="flex flex-col gap-3 py-4 sm:flex-row sm:items-center sm:gap-4">
         <Link href={href(locale, { kind: "paper", slug: p.slug })} className="group flex min-w-0 flex-1 items-baseline gap-4">
           <span className="w-12 shrink-0 text-sm tabular-nums text-grafite">{p.anno}</span>
           <span className="min-w-0 flex-1">
-            <span className="serif block text-[1.1rem] leading-snug group-hover:text-petrolio">{pick(p.titoloBreve, locale) || p.titolo}</span>
+            <span className="serif block text-[1.1rem] leading-snug group-hover:text-petrolio">{principale}</span>
+            {originale && (
+              <span className="mt-0.5 block text-sm italic text-grafite" lang="en">{originale}</span>
+            )}
             <span className="mt-0.5 block text-sm text-grafite">
               {p.autori && (
                 <>

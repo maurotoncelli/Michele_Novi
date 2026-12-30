@@ -166,7 +166,10 @@ export const getNote = cache(async (): Promise<Nota[]> => {
   const note = await Promise.all(all.filter(({ entry }) => entry.pubblicato).map(async ({ slug, entry }) => ({
     ...entry, slug, copertina: (await fotoMedia(entry.copertinaMedia)) ?? entry.copertina,
   })));
-  return note.sort((a, b) => (b.data ?? "").localeCompare(a.data ?? ""));
+  const prioritaria = "prima-visita-cambia-il-percorso";
+  return note.sort((a, b) =>
+    Number(b.slug === prioritaria) - Number(a.slug === prioritaria) ||
+    (b.data ?? "").localeCompare(a.data ?? ""));
 });
 
 /** Solo foto associate a contenuti pubblici, mai la libreria intera né le bozze. */

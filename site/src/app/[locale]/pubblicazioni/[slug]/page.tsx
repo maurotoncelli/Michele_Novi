@@ -43,7 +43,7 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/pubblica
   return buildMetadata(s, {
     locale: l,
     route: { kind: "paper", slug: p.slug },
-    title: pick(p.titoloBreve, l) || p.titolo,
+    title: l === "en" ? p.titolo : pick(p.titoloBreve, l) || p.titolo,
     description: pick(p.riassunto, l) || p.abstract?.slice(0, 160) || `${p.rivista}, ${p.anno}`,
     type: "article",
     publishedTime: `${p.anno}-01-01`,
@@ -62,6 +62,7 @@ export default async function PaperPage({ params }: PageProps<"/[locale]/pubblic
   const correlate = (p.patologie ?? []).map((sl) => patologie.find((x) => x.slug === sl)).filter(Boolean) as typeof patologie;
   const altre = tutte.filter((x) => x.slug !== p.slug && (x.tag ?? []).some((t) => (p.tag ?? []).includes(t))).slice(0, 3);
   const titoloBreve = pick(p.titoloBreve, l);
+  const principale = l === "en" ? p.titolo : titoloBreve || p.titolo;
   const articolo = hrefArticolo(p.doi, p.url);
   const pdf = srcPaper(p.pdf);
   const testo = p.testoIntegrale?.trim();
@@ -79,7 +80,7 @@ export default async function PaperPage({ params }: PageProps<"/[locale]/pubblic
           breadcrumbJsonLd(s, [
             { name: m.meta.siteName, path: href(l, { kind: "home" }) },
             { name: m.nav.pubblicazioni, path: href(l, { kind: "pubblicazioni" }) },
-            { name: titoloBreve || p.titolo, path: href(l, { kind: "paper", slug: p.slug }) },
+            { name: principale, path: href(l, { kind: "paper", slug: p.slug }) },
           ]),
         ]}
       />
@@ -87,7 +88,7 @@ export default async function PaperPage({ params }: PageProps<"/[locale]/pubblic
         items={[
           { label: m.meta.siteName, href: href(l, { kind: "home" }) },
           { label: m.nav.pubblicazioni, href: href(l, { kind: "pubblicazioni" }) },
-          { label: titoloBreve || p.titolo },
+          { label: principale },
         ]}
       />
 
@@ -99,7 +100,7 @@ export default async function PaperPage({ params }: PageProps<"/[locale]/pubblic
               {p.principale && <span className="tag tag-rame">{m.approfondimenti.principale}</span>}
               <span className="text-sm text-grafite">{p.anno}</span>
             </div>
-            {titoloBreve && <p className="eyebrow mt-6">{titoloBreve}</p>}
+            {l !== "en" && titoloBreve && <p className="eyebrow mt-6">{titoloBreve}</p>}
             <h1 className="display-m mt-2" lang="en">
               {p.titolo}
             </h1>

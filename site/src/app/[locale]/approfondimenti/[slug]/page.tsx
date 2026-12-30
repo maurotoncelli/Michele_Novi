@@ -6,12 +6,13 @@ import { href, isLocale, locales, type Locale } from "@/i18n/routing";
 import { formatDate, getMessages, pick } from "@/i18n";
 import { getNota, getNote, getPatologie, getPubblicazioni, getSettings, slugNota } from "@/lib/content";
 import { srcMedia } from "@/lib/media";
-import { renderBody } from "@/lib/markdoc";
+import { headings, renderBody } from "@/lib/markdoc";
 import { articleJsonLd, breadcrumbJsonLd, buildMetadata } from "@/lib/seo";
 import { JsonLd } from "@/components/JsonLd";
 import { Reveal } from "@/components/ui/Reveal";
 import { TestoEspandibile } from "@/components/ui/TestoEspandibile";
 import { AvvisoLingua, Briciole, Disclaimer } from "@/components/blocks/Pagina";
+import { Sommario } from "@/components/blocks/Sommario";
 import { SchedaNota, SchedaPatologia } from "@/components/blocks/Schede";
 import { VideoApprofondimento } from "@/components/blocks/VideoApprofondimento";
 import { FasciaContatto } from "@/components/blocks/FasciaContatto";
@@ -53,7 +54,13 @@ export default async function NotaPage({ params }: PageProps<"/[locale]/approfon
   if (!n) notFound();
   const [s, note, patologie, paper] = await Promise.all([getSettings(), getNote(), getPatologie(), getPubblicazioni()]);
   const m = getMessages(l);
-  const { element, fallbackToIt } = await renderBody(n.corpo, n.corpoEn, l);
+  const { element, fallbackToIt, hasInlineVideo } = await renderBody(n.corpo, n.corpoEn, l, {
+    file: n.video,
+    youtube: n.youtube,
+    titolo: pick(n.titolo, l),
+  });
+  const indice = await headings(l === "en" && !fallbackToIt && n.corpoEn ? n.corpoEn : n.corpo);
+  const sommario = indice.map((h) => ({ id: h.id, label: h.text }));
   const correlate = (n.patologie ?? []).map((sl) => patologie.find((x) => x.slug === sl)).filter(Boolean) as typeof patologie;
   const citati = (n.pubblicazioni ?? []).map((sl) => paper.find((x) => x.slug === sl)).filter(Boolean) as typeof paper;
   const altre = note.filter((x) => x.slug !== n.slug).slice(0, 3);
@@ -98,40 +105,47 @@ export default async function NotaPage({ params }: PageProps<"/[locale]/approfon
           </Reveal>
         )}
 
-        <div className="mx-auto max-w-[42rem] py-12">
-          <AvvisoLingua show={fallbackToIt} locale={l} />
-          <TestoEspandibile modo="blocco" sfondo="campo" more={m.cta.leggiTutto} less={m.cta.riduci}>
-            <div className="testo">{element}</div>
-          </TestoEspandibile>
-          <VideoApprofondimento file={n.video} youtube={n.youtube} titolo={pick(n.titolo, l)} />
-          {citati.length > 0 && (
-            <div className="osso osso-sm mt-12 p-5">
-              <p className="eyebrow mb-3">{m.approfondimenti.paperCorrelati}</p>
-              <ul className="space-y-3">
-                {citati.map((x) => (
-                  <li key={x.slug}>
-                    <Link href={href(l, { kind: "paper", slug: x.slug })} className="hover:text-petrolio">
-                      <span className="serif block leading-snug">{x.titolo}</span>
-                      <span className="text-xs text-grafite">
-                        {x.rivista}, {x.anno}
-                        {x.doi ? ` · DOI ${x.doi}` : ""}
-                      </span>
-                    </Link>
-                  </li>
+        <div className={sommario.length > 0 ? "grid gap-12 py-12 md:py-16 lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-20 xl:grid-cols-[17rem_minmax(0,1fr)]" : "mx-auto max-w-[42rem] py-12"}>
+          {sommario.length > 0 && (
+            <div className="lg:sticky lg:top-[calc(var(--header-h)+2.5rem)] lg:self-start">
+              <Sommario voci={sommario} eyebrow={m.cosaCuro.inQuestaPagina} />
+            </div>
+          )}
+          <div className="min-w-0 max-w-[44rem]">
+            <AvvisoLingua show={fallbackToIt} locale={l} />
+            <TestoEspandibile modo="blocco" sfondo="campo" more={m.cta.leggiTutto} less={m.cta.riduci}>
+              <div className="testo testo-articolo">{element}</div>
+            </TestoEspandibile>
+            {!hasInlineVideo && <VideoApprofondimento file={n.video} youtube={n.youtube} titolo={pick(n.titolo, l)} />}
+            {citati.length > 0 && (
+              <div className="osso osso-sm mt-12 p-5">
+                <p className="eyebrow mb-3">{m.approfondimenti.paperCorrelati}</p>
+                <ul className="space-y-3">
+                  {citati.map((x) => (
+                    <li key={x.slug}>
+                      <Link href={href(l, { kind: "paper", slug: x.slug })} className="hover:text-petrolio">
+                        <span className="serif block leading-snug">{x.titolo}</span>
+                        <span className="text-xs text-grafite">
+                          {x.rivista}, {x.anno}
+                          {x.doi ? ` · DOI ${x.doi}` : ""}
+                        </span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+            {(n.tag ?? []).length > 0 && (
+              <div className="mt-8 flex flex-wrap gap-1.5">
+                {n.tag!.map((t) => (
+                  <Link key={t} href={href(l, { kind: "tag", tag: t })} className="tag hover:bg-petrolio-3 hover:text-petrolio">
+                    {t}
+                  </Link>
                 ))}
-              </ul>
-            </div>
-          )}
-          {(n.tag ?? []).length > 0 && (
-            <div className="mt-8 flex flex-wrap gap-1.5">
-              {n.tag!.map((t) => (
-                <Link key={t} href={href(l, { kind: "tag", tag: t })} className="tag hover:bg-petrolio-3 hover:text-petrolio">
-                  {t}
-                </Link>
-              ))}
-            </div>
-          )}
-          <Disclaimer testo={m.approfondimenti.disclaimer} />
+              </div>
+            )}
+            <Disclaimer testo={m.approfondimenti.disclaimer} />
+          </div>
         </div>
       </article>
 

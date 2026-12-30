@@ -759,16 +759,81 @@ a.osso:hover,
 .testo img {
   border-radius: 0;
 }
+.tabella-wrap {
+  margin: 1.75rem 0;
+  overflow-x: auto;
+  border: 1px solid var(--color-linea);
+  background: var(--color-campo);
+}
 .testo table {
   width: 100%;
-  font-size: 0.95em;
+  font-size: 0.94rem;
+  line-height: 1.5;
   border-collapse: collapse;
+}
+.testo thead th {
+  background: var(--color-osso-2);
+  font-weight: 500;
+  color: var(--color-inchiostro);
 }
 .testo th,
 .testo td {
   text-align: left;
-  padding: 0.6em 0.8em;
+  vertical-align: top;
+  padding: 0.75rem 1rem;
   border-bottom: 1px solid var(--color-linea);
+}
+.testo tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+/* Approfondimenti clinici: ritmo tra capitoli, elenchi leggibili e figure incorniciate. */
+.testo-articolo {
+  counter-reset: sezione;
+}
+.testo-articolo > article > h2 {
+  counter-increment: sezione;
+  margin-top: 2.8rem;
+  padding-top: 1.6rem;
+  border-top: 1px solid var(--color-linea);
+}
+.testo-articolo > article > h2:first-child {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+.testo-articolo > article > h2::before {
+  content: counter(sezione, decimal-leading-zero);
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: var(--color-petrolio);
+}
+.testo-articolo ul li::marker {
+  color: var(--color-petrolio);
+}
+.figura-articolo {
+  margin: 1.75rem 0;
+  border: 1px solid var(--color-linea);
+  background: var(--color-osso-2);
+  padding: 1rem;
+}
+.figura-articolo img {
+  display: block;
+  margin: 0 auto;
+  max-width: 100%;
+  max-height: 26rem;
+  width: auto;
+  height: auto;
+}
+.figura-articolo figcaption {
+  margin-top: 0.75rem;
+  text-align: center;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: var(--color-grafite);
 }
 
 /* Abstract da paper: leggermente più compatto */
